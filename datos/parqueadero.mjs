@@ -128,7 +128,7 @@ export function parqueadero(contexto) {
   });
 
   return {
-    cuenta: { uid: UID, email: EMAIL, password: 'adminParking01', nombre: 'Demo Parqueadero', businessId: BIZ },
+    cuenta: { uid: UID, email: EMAIL, nombre: 'Demo Parqueadero', businessId: BIZ },
     documentos,
   };
 }

@@ -18,6 +18,12 @@ const leerJson = (ruta) => {
   return existsSync(url) ? JSON.parse(readFileSync(url, 'utf8')) : null;
 };
 
+// Contraseñas de las cuentas demo: archivo local que no va a git.
+const claves = leerJson('./claves-demo.json');
+if (!claves) throw new Error('Falta vg_demo/claves-demo.json: { "correo": "contraseña" } por cada cuenta demo.');
+const sinClave = ['ecommerce', 'gastronomia', 'parking'].map((u) => `${u}@viewgo.ec`).filter((c) => !claves[c]);
+if (sinClave.length) throw new Error(`Falta la contraseña de ${sinClave.join(', ')} en claves-demo.json.`);
+
 const emulador = process.argv.includes('--emulador');
 const proyecto = leerJson('./.firebaserc')?.projects?.default;
 const clave = emulador ? null : leerJson('./clave-servicio.json');
@@ -73,7 +79,7 @@ await borrarTodo();
 await escribir(CIUDADES.map((c) => [`city/${c.id}`, c.doc]));
 for (const negocio of NEGOCIOS) {
   const { cuenta, documentos } = negocio(contexto);
-  await auth.createUser({ uid: cuenta.uid, email: cuenta.email, password: cuenta.password, displayName: cuenta.nombre, emailVerified: true });
+  await auth.createUser({ uid: cuenta.uid, email: cuenta.email, password: claves[cuenta.email], displayName: cuenta.nombre, emailVerified: true });
   await auth.setCustomUserClaims(cuenta.uid, { business: true, businessId: cuenta.businessId, role: 'admin' });
   await escribir(documentos);
   console.log(`  ${cuenta.email}: ${documentos.length} documentos`);

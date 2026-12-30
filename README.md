@@ -3,19 +3,22 @@
 `demo-negocios.viewgo.ec` es el mismo portal (`vg_bsn_web`) compilado en modo demo, contra el proyecto
 `viewgo-demo` (plan Spark, sin tarjeta). Nada toca `viewgocloud`.
 
-## Cuentas (ficticias y públicas)
+## Cuentas (ficticias)
 
-| Negocio | Usuario | Contraseña |
-|---|---|---|
-| Tienda | ecommerce@viewgo.ec | adminEcommerce01 |
-| Restaurante | gastronomia@viewgo.ec | adminGastronomia01 |
-| Parqueadero | parking@viewgo.ec | adminParking01 |
+| Negocio | Usuario |
+|---|---|
+| Tienda | ecommerce@viewgo.ec |
+| Restaurante | gastronomia@viewgo.ec |
+| Parqueadero | parking@viewgo.ec |
+
+Las contraseñas están en `claves-demo.json` (local, git lo ignora): guarda una copia en un lugar seguro. Para
+cambiarlas, edita ese archivo y ejecuta `node restaurar.mjs`.
 
 En el parqueadero, «Registrar vehículo» funciona con los códigos libres de la plancha 1 (colección `qr_codes`
 en la consola; el primero es `56WZ47ADGK`). «Recibir plancha» está desactivado.
 
-Los datos están en `datos/`. Las cuentas que muestra la pantalla de inicio están en
-`vg_bsn_web/src/app/shared/demo.ts`: deben coincidir.
+Los datos están en `datos/`. La pantalla de inicio no muestra cuentas: a cada persona se le envían el enlace y
+las credenciales del módulo que le corresponde.
 
 ## Probar en tu computadora
 

@@ -182,7 +182,7 @@ export function tienda({ Timestamp, GeoPoint, ahora, calculos }) {
   });
 
   return {
-    cuenta: { uid: 'demo-ecommerce', email: EMAIL, password: 'adminEcommerce01', nombre: 'Demo Tienda', businessId: BIZ },
+    cuenta: { uid: 'demo-ecommerce', email: EMAIL, nombre: 'Demo Tienda', businessId: BIZ },
     documentos,
   };
 }

@@ -138,7 +138,7 @@ export function gastronomia(contexto) {
   });
 
   return {
-    cuenta: { uid: UID, email: EMAIL, password: 'adminGastronomia01', nombre: 'Demo Restaurante', businessId: BIZ },
+    cuenta: { uid: UID, email: EMAIL, nombre: 'Demo Restaurante', businessId: BIZ },
     documentos,
   };
 }
