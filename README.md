@@ -37,23 +37,33 @@ En otra terminal, desde `vg_bsn_web/`: `npx ng serve -c demo`. En el navegador, 
 2. Registrar la app web y pegar su configuración en `vg_bsn_web/src/environments/environment.demo.ts`.
 3. Configuración del proyecto → Cuentas de servicio → Generar clave privada, y guardarla como
    `vg_demo/clave-servicio.json`. **Es secreta**: no la compartas ni la subas a git.
-4. Compilar, preparar, desplegar y cargar los datos:
+4. Publicar las reglas e índices y cargar los datos, desde `vg_demo/`:
 
 ```powershell
-cd ../vg_bsn_web; npx ng build -c demo; cd ../vg_demo
 node preparar.mjs
-firebase deploy --only "firestore,hosting"
+firebase deploy --only firestore
 node restaurar.mjs
 ```
 
-5. En Hosting → Agregar dominio personalizado: `demo-negocios.viewgo.ec`.
+## Publicar la web en Netlify
+
+Crea un sitio **nuevo** (no el del portal real) desde el repositorio `ViewGo-Business-2.0`:
+
+| Ajuste | Valor |
+|---|---|
+| Rama de producción | `feat/modo-demo` (o la rama donde quede el modo demo) |
+| Comando de build | `npx ng build -c demo` |
+| Carpeta publicada | `dist/viewgo-business/browser` (ya está en `netlify.toml`) |
+
+El comando va en la configuración del sitio, no en `netlify.toml`: ese archivo lo comparte el portal real.
+Después, en el sitio agrega el dominio `demo-negocios.viewgo.ec` y crea en tu DNS el registro que te indique.
 
 ## Restaurar
 
 `node restaurar.mjs` **borra todo** `viewgo-demo` y lo vuelve a cargar. Se niega a correr contra cualquier
 otro proyecto (`lib/candado.mjs`; prueba: `node --test lib/candado.test.mjs`).
 
-Las reglas e índices son los de `vg_sa_web`: si cambian, repite `preparar.mjs` y el despliegue.
+Las reglas e índices son los de `vg_sa_web`: si cambian, repite `preparar.mjs` y el despliegue de Firestore.
 
 ## Comprobar que la compilación no lleva nada real
 
