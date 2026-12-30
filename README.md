@@ -1,0 +1,70 @@
+# Demo pública del portal de negocios
+
+`demo-negocios.viewgo.ec` es el mismo portal (`vg_bsn_web`) compilado en modo demo, contra el proyecto
+`viewgo-demo` (plan Spark, sin tarjeta). Nada toca `viewgocloud`.
+
+## Cuentas (ficticias y públicas)
+
+| Negocio | Usuario | Contraseña |
+|---|---|---|
+| Tienda | ecommerce@viewgo.ec | adminEcommerce01 |
+| Restaurante | gastronomia@viewgo.ec | adminGastronomia01 |
+| Parqueadero | parking@viewgo.ec | adminParking01 |
+
+En el parqueadero, «Registrar vehículo» funciona con los códigos libres de la plancha 1 (colección `qr_codes`
+en la consola; el primero es `56WZ47ADGK`). «Recibir plancha» está desactivado.
+
+Los datos están en `datos/`. Las cuentas que muestra la pantalla de inicio están en
+`vg_bsn_web/src/app/shared/demo.ts`: deben coincidir.
+
+## Probar en tu computadora
+
+Con el JDK 21 (el de Android Studio) en el PATH, desde `vg_demo/`:
+
+```powershell
+node preparar.mjs
+firebase emulators:start --only auth,firestore
+node restaurar.mjs --emulador
+```
+
+En otra terminal, desde `vg_bsn_web/`: `npx ng serve -c demo`. En el navegador, abre la consola, ejecuta
+`localStorage.setItem('vg_emulators','1')` y recarga.
+
+## Publicar (una vez)
+
+1. En la consola de `viewgo-demo`: crear Firestore; en Authentication activar correo y contraseña, y en
+   Configuración → Acciones de usuario desactivar la creación y el borrado de cuentas.
+2. Registrar la app web y pegar su configuración en `vg_bsn_web/src/environments/environment.demo.ts`.
+3. Configuración del proyecto → Cuentas de servicio → Generar clave privada, y guardarla como
+   `vg_demo/clave-servicio.json`. **Es secreta**: no la compartas ni la subas a git.
+4. Compilar, preparar, desplegar y cargar los datos:
+
+```powershell
+cd ../vg_bsn_web; npx ng build -c demo; cd ../vg_demo
+node preparar.mjs
+firebase deploy --only "firestore,hosting"
+node restaurar.mjs
+```
+
+5. En Hosting → Agregar dominio personalizado: `demo-negocios.viewgo.ec`.
+
+## Restaurar
+
+`node restaurar.mjs` **borra todo** `viewgo-demo` y lo vuelve a cargar. Se niega a correr contra cualquier
+otro proyecto (`lib/candado.mjs`; prueba: `node --test lib/candado.test.mjs`).
+
+Las reglas e índices son los de `vg_sa_web`: si cambian, repite `preparar.mjs` y el despliegue.
+
+## Comprobar que la compilación no lleva nada real
+
+Después de `ng build -c demo`, desde `vg_bsn_web/`; no debe mostrar nada:
+
+```powershell
+Get-ChildItem dist/viewgo-business/browser -Recurse -Filter *.js | Select-String -List "viewgocloud|AIzaSyDFROPG|Vovvledpte"
+```
+
+## Lo que la demo no hace
+
+Sin Cloud Functions ni Storage: las gráficas mensuales y las notificaciones muestran datos precargados, y
+las fotos subidas se reemplazan por una imagen de ejemplo. Contraseña, correo, pagos, planes y soporte
+están desactivados.

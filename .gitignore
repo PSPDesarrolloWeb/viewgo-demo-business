@@ -1,0 +1,4 @@
+clave-servicio.json
+*-firebase-adminsdk-*.json
+generado/
+*.log
