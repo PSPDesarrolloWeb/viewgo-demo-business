@@ -10,6 +10,8 @@
 | Tienda | ecommerce@viewgo.ec |
 | Restaurante | gastronomia@viewgo.ec |
 | Parqueadero | parking@viewgo.ec |
+| Servicios | servicios@viewgo.ec |
+| Eventos | eventos@viewgo.ec |
 
 Las contraseñas están en `claves-demo.json` (local, git lo ignora): guarda una copia en un lugar seguro. Para
 cambiarlas, edita ese archivo y ejecuta `node restaurar.mjs`.

@@ -10,8 +10,10 @@ import { CIUDADES } from './datos/ciudades.mjs';
 import { tienda } from './datos/tienda.mjs';
 import { gastronomia } from './datos/gastronomia.mjs';
 import { parqueadero } from './datos/parqueadero.mjs';
+import { servicios } from './datos/servicios.mjs';
+import { eventos } from './datos/eventos.mjs';
 
-const NEGOCIOS = [tienda, gastronomia, parqueadero];
+const NEGOCIOS = [tienda, gastronomia, parqueadero, servicios, eventos];
 
 const leerJson = (ruta) => {
   const url = new URL(ruta, import.meta.url);
@@ -21,7 +23,7 @@ const leerJson = (ruta) => {
 // Contraseñas de las cuentas demo: archivo local que no va a git.
 const claves = leerJson('./claves-demo.json');
 if (!claves) throw new Error('Falta vg_demo/claves-demo.json: { "correo": "contraseña" } por cada cuenta demo.');
-const sinClave = ['ecommerce', 'gastronomia', 'parking'].map((u) => `${u}@viewgo.ec`).filter((c) => !claves[c]);
+const sinClave = ['ecommerce', 'gastronomia', 'parking', 'servicios', 'eventos'].map((u) => `${u}@viewgo.ec`).filter((c) => !claves[c]);
 if (sinClave.length) throw new Error(`Falta la contraseña de ${sinClave.join(', ')} en claves-demo.json.`);
 
 const emulador = process.argv.includes('--emulador');
